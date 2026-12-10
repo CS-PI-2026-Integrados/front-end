@@ -65,6 +65,7 @@ export function useReceiptFlow() {
           phone: attendance.convicted.phone,
           employmentStatus: attendance.convicted.employmentStatus,
           photo: attendance.photo,
+          observation: attendance.observation,
         },
         { signal: controller.current.signal }
       )

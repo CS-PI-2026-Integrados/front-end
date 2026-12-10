@@ -2,6 +2,8 @@ import { useMemo, useEffect } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { CameraCapture } from '@/shared/components/CameraCapture'
 import { SubmitButton } from '@/shared/components/buttons/SubmitButton'
+import { Textarea } from '@/shared/components/ui/textarea'
+import { Label } from '@/shared/components/ui/label'
 import { Button } from '@/shared/components/ui/button'
 import { cn } from '@/shared/lib/utils'
 
@@ -13,6 +15,9 @@ export function PhotoCaptureCard({
   isReadyToCapture,
   isSubmitting,
   error,
+  observation,
+  onObservationChange,
+  observationError,
   onCapture,
   onClear,
   onError,
@@ -98,6 +103,23 @@ export function PhotoCaptureCard({
           </p>
         )}
 
+        <div className="space-y-2">
+          <Label htmlFor="receipt-observation">Observação (opcional)</Label>
+          <Textarea
+            id="receipt-observation"
+            value={observation}
+            onChange={(event) => onObservationChange(event.target.value)}
+            maxLength={1000}
+            rows={3}
+            disabled={isSubmitting || !isReadyToCapture}
+            placeholder="Informações adicionais para o comprovante"
+            aria-invalid={Boolean(observationError)}
+            aria-describedby="receipt-observation-help"
+          />
+          <p id="receipt-observation-help" className="text-muted-foreground text-xs">
+            {observationError || observation.length + '/1.000 caracteres. Será exibida no PDF.'}
+          </p>
+        </div>
         <div className="mt-auto shrink-0 space-y-2 pt-4">
           {!file && !isSubmitting && isReadyToCapture && (
             <p className="text-muted-foreground text-center text-xs">
