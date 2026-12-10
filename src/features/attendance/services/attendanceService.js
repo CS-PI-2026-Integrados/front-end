@@ -56,6 +56,11 @@ const inputSchema = z
     convictedId: uuid,
     processId: uuid.nullish(),
     noProcessDeclared: z.boolean().default(false),
+    observation: z
+      .string()
+      .trim()
+      .max(1000, 'A observação deve ter no máximo 1.000 caracteres.')
+      .optional(),
     employmentStatus,
     phone: optionalPhoneSchema,
     address: z.object({
@@ -266,6 +271,7 @@ export const attendanceService = {
             },
             phone: data.phone,
             employment_status: data.employmentStatus,
+            observation: data.observation || null,
           }),
         ],
         { type: 'application/json' }
