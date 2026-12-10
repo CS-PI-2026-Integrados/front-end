@@ -76,9 +76,6 @@ export default function Receipts() {
             <div className="flex h-full flex-col gap-3">
               <PhotoCaptureCard
                 className="h-full flex-1"
-                observation={flow.observation}
-                onObservationChange={flow.setObservation}
-                observationError={flow.fieldErrors.observation}
                 file={flow.photo}
                 onCapture={(file) => {
                   flow.setPhoto(file)

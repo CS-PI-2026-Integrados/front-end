@@ -6,7 +6,6 @@ export function AtendimentoProvider({ children }) {
   const [process, setProcess] = useState(null)
   const [noProcessDeclared, setNoProcessDeclared] = useState(false)
   const [photo, setPhoto] = useState(null)
-  const [observation, setObservation] = useState('')
   const [canEdit, setCanEdit] = useState(false)
   const [addressError, setAddressError] = useState(null)
   const [hasSubmitted, setHasSubmitted] = useState(false)
@@ -16,7 +15,6 @@ export function AtendimentoProvider({ children }) {
     setProcess(person?.processes?.find((item) => item.status === 'ACTIVE') || null)
     setNoProcessDeclared(person?.noProcessDeclared === true && person.processes.length === 0)
     setPhoto(null)
-    setObservation('')
     setReceipt(null)
     setCanEdit(false)
     setAddressError(null)
@@ -47,8 +45,6 @@ export function AtendimentoProvider({ children }) {
       convicted,
       process,
       photo,
-      observation,
-      setObservation,
       canEdit,
       addressError,
       hasSubmitted,
@@ -69,7 +65,6 @@ export function AtendimentoProvider({ children }) {
       convicted,
       process,
       photo,
-      observation,
       canEdit,
       addressError,
       hasSubmitted,
